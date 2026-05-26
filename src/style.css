@@ -1,0 +1,332 @@
+:root {
+    --bg-color: #050507;
+    --card-bg: #131316;
+    --border-color: #26262b;
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --accent-pink: #ff3366;
+    --accent-glow: rgba(0, 102, 255, 0.15);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lp-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    width: 100%;
+    max-width: 1440px;
+    min-height: 100vh;
+    padding: 0 4rem;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+}
+
+/* --- Seção de Conteúdo --- */
+.content-section {
+    display: flex;
+    vertical-align: middle;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+    max-width: 620px;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+.highlight-white {
+    color: var(--text-primary);
+}
+
+.highlight-pink {
+    color: var(--accent-pink);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+/* --- Formulário --- */
+.lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.lead-form input {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 1.1rem 1.2rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.lead-form input:focus {
+    outline: none;
+    border-color: #40404a;
+    background-color: #18181c;
+}
+
+.lead-form input::placeholder {
+    color: #4b5563;
+}
+
+.btn-submit {
+    background-color: var(--accent-pink);
+    color: var(--text-primary);
+    border: none;
+    padding: 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+    background-color: #e02454;
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+.error-message {
+    color: var(--accent-pink);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    display: none;
+}
+
+.event-date {
+    color: var(--accent-pink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* --- Seção da Imagem --- */
+.image-section {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image {
+
+  width: 100%;
+  height: auto;
+    max-height: 90vh;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Efeito de iluminação cyan/azul nas costas do personagem */
+.glow-effect {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 150, 255, 0.25) 0%, rgba(0,0,0,0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Fundo escurecido que cobre a tela inteira */
+.modal-overlay {
+  display: none; /* Escondido por padrão */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85); /* Fundo bem escuro combinando com a LP */
+  backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- ADICIONE ESTE BLOCO QUE ESTAVA FALTANDO --- */
+.modal-overlay {
+  display: none; /* Deixa escondido por padrão. O TS vai mudar para 'flex' no clique */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85); /* Fundo escuro combinando com a LP */
+  backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+  z-index: 99999; /* Força o modal a ficar na frente de tudo da LP */
+  justify-content: center;
+  align-items: center;
+}
+/* ----------------------------------------------- */
+
+/* Caixa do Modal */
+.modal-content {
+  background-color: #121212; /* Fundo escuro do modal */
+  border: 1px solid #222;
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(255, 30, 100, 0.1); /* Um leve brilho rosa no fundo */
+}
+
+.modal-content h2 {
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-family: sans-serif;
+}
+
+.modal-content p {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* Botão Fechar (X) */
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 28px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.close-button:hover {
+  color: #ff1e64; /* Rosa ao passar o mouse */
+}
+
+/* Botão de Login do Google */
+.google-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.google-login-btn:hover {
+  background-color: #f1f1f1;
+}
+
+.google-login-btn:active {
+  transform: scale(0.98);
+}
+
+.google-login-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+/* --- Responsividade Ajustada --- */
+@media (max-width: 1024px) {
+    body {
+        /* Permite o scroll vertical natural no mobile sem travar na viewport */
+        align-items: flex-start; 
+    }
+
+    .lp-container {
+        grid-template-columns: 1fr; /* Transforma o layout em uma única coluna */
+        padding: 4rem 2rem;
+        text-align: center;
+        min-height: auto;
+        gap: 3rem;
+    }
+
+    .content-section {
+        max-width: 100%;
+        align-items: center;
+        /* Garante que o texto venha primeiro se a imagem estiver abaixo */
+        order: 1; 
+    }
+
+    .main-title {
+        font-size: 2.3rem;
+    }
+
+    .lead-form {
+        margin: 0 auto 2rem auto;
+    }
+
+    /* CORREÇÃO AQUI: Reativando a seção da imagem no mobile */
+    .image-section {
+        display: flex; 
+        order: 2; /* Se quiser a imagem ABAIXO do formulário. Se quiser ACIMA, mude para 0 */
+        width: 100%;
+        max-width: 450px; /* Mantém a imagem em um tamanho controlado no mobile */
+        margin: 0 auto;
+    }
+
+    .hero-image {
+        max-height: 50vh; /* Reduz o limite de altura para não quebrar a tela do celular */
+    }
+
+    .glow-effect {
+        width: 300px; /* Reduz o tamanho do brilho azul no mobile */
+        height: 300px;
+    }
+}
